@@ -8,6 +8,9 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: readme
+
 jobs:
   update:
     runs-on: ubuntu-latest
