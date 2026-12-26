@@ -1,0 +1,31 @@
+name: Latest blog posts
+
+on:
+  schedule:
+    - cron: "37 0 * * *" # once a day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Serve the feed with plain-text titles
+        run: |
+          mkdir "$RUNNER_TEMP/feed"
+          python3 scripts/clean_feed.py https://finddme.github.io/atom.xml "$RUNNER_TEMP/feed/atom.xml"
+          nohup python3 -m http.server 8123 --bind 127.0.0.1 --directory "$RUNNER_TEMP/feed" > /dev/null 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -sfo /dev/null http://127.0.0.1:8123/atom.xml
+      - uses: gautamkrishnar/blog-post-workflow@7d88c6958c21b0d0032567cd37f0eb93f1afce8b # 1.9.8
+        with:
+          feed_list: http://127.0.0.1:8123/atom.xml
+          max_post_count: 5
+          date_format: "UTC:yyyy-mm-dd"
+          template: "$newline- [$title]($url) <sub>$date</sub>"
+          commit_message: Update latest blog posts
+          committer_username: github-actions[bot]
+          committer_email: 41898282+github-actions[bot]@users.noreply.github.com
