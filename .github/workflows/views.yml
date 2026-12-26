@@ -1,8 +1,8 @@
-name: Traffic card
+name: View count
 
 on:
   schedule:
-    - cron: "47 * * * *" # hourly check, commits only when repo-pulse has a new card
+    - cron: "47 * * * *" # hourly check, commits only when the number changes
   workflow_dispatch:
 
 permissions:
@@ -17,18 +17,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: finddme/repo-pulse
-          path: .repo-pulse
-          persist-credentials: false
-      - run: python3 scripts/sync_card.py .repo-pulse
+      - run: python3 scripts/update_views.py
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cards README.md
+          git add README.md
           git diff --cached --quiet && exit 0
-          git commit -m "Update traffic card"
+          git commit -m "Update view count"
           git pull --rebase
           git push
