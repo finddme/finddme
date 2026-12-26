@@ -1,7 +1,6 @@
 <a href="https://github.com/finddme/repo-pulse">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/finddme/repo-pulse/main/cards/traffic-narrow-dark.svg">
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/finddme/repo-pulse/main/cards/traffic-narrow-light.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/finddme/repo-pulse/main/cards/traffic-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/finddme/repo-pulse/main/cards/traffic-wide-dark.svg">
   <img alt="Traffic across my public repositories" src="https://raw.githubusercontent.com/finddme/repo-pulse/main/cards/traffic-wide-light.svg" width="100%">
 </picture>
