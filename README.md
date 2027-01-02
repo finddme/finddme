@@ -11,4 +11,4 @@
 - [KAMF : Kafka-A2A-MCP-Flink](https://finddme.github.io/2025/07/08/kamf/) <sub>2025-07-08</sub>
 - [Agent&#39;s Memory: Knowledge Graph Memory MCP Server, Memory OS of AI Agent](https://finddme.github.io/2025/07/07/agent_memory/) <sub>2025-07-07</sub><!-- BLOG-POST-LIST:END -->
 
-<sub><!-- PULSE:START -->77 views on my public repositories in the last 14 days, 122 since Dec 11, 2026<!-- PULSE:END --> · counted by <a href="https://github.com/finddme/repo-pulse">repo-pulse</a></sub>
+<sub><!-- PULSE:START -->76 views on my public repositories in the last 14 days, 124 since Dec 11, 2026<!-- PULSE:END --> · counted by <a href="https://github.com/finddme/repo-pulse">repo-pulse</a></sub>
